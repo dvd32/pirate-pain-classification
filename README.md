@@ -53,7 +53,7 @@ Ensembling all three architectures provided the most robust and best-performing 
 
 ---
 
-## 👥 Team: Polentoni
+## Team: Polentoni
 [Vincenzo Picone](https://www.linkedin.com/in/vincenzo-piconee/)
 
 [Alessio Pizzini](https://www.linkedin.com/in/alessio-pizzini-abb009252/)
