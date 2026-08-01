@@ -13,14 +13,14 @@ Our approach combined recurrent and convolutional architectures with ensemble me
 
 ## Challenges
 Initial exploratory data analysis revealed several critical issues:
-*   **Severe Class Imbalance:** The majority class (`no_pain`) dominated the dataset, causing models to strongly underperform on `low_pain` and `high_pain` — a common issue in medical classification tasks.
+*   **Severe Class Imbalance:** The majority class (`no_pain`) dominated the dataset, causing models to strongly underperform on `low_pain` and `high_pain`, a common issue in medical classification tasks.
 *   **Redundant Features:** `joint_30` was constant across all sequences, and the three "missing body part" indicators (`n_legs`, `n_hands`, `n_eyes`) were highly correlated per subject.
 *   **Overfitting:** Training F1 reached 1.0 early in training while validation performance stagnated, requiring extensive regularization.
 
 ## Data Preprocessing Pipeline
 *   **Feature Cleaning:** Removed the constant `joint_30` feature and the timestamp column (temporal order is already implicit in sequence structure); kept only one representative "missing body part" feature to reduce redundancy.
 *   **Normalization:** Min-max scaling, with all data cast to `float32`.
-*   **Windowing:** Instead of feeding full 160-step sequences, we split each sequence into overlapping windows (best configuration: window size ≈ 100, stride 20–30) and aggregated predictions via majority voting (mode) across all windows of a sequence — this consistently outperformed using a single window's prediction.
+*   **Windowing:** Instead of feeding full 160-step sequences, we split each sequence into overlapping windows (best configuration: window size ≈ 100, stride 20–30) and aggregated predictions via majority voting (mode) across all windows of a sequence. This consistently outperformed using a single window's prediction.
 *   **Imbalance Mitigation:** Compared weighted loss vs. basic oversampling (duplicating sequences to reach ~33% class representation); oversampling gave comparable or better results and was kept in the final pipeline.
 
 ## Model Architecture
@@ -49,7 +49,7 @@ Ensembling all three architectures provided the most robust and best-performing 
 | BiGRU + BiLSTM ensemble | 0.946 |
 | **BiGRU + BiLSTM + Conv1D (final ensemble)** | **0.9534** |
 
-*No single architecture achieved satisfactory results independently — combining models with different inductive biases (recurrent for temporal dependencies, attention for adaptive focus, convolutional for local pattern detection) proved essential.*
+*No single architecture achieved satisfactory results independently: combining models with different inductive biases (recurrent for temporal dependencies, attention for adaptive focus, convolutional for local pattern detection) proved essential.*
 
 ---
 
